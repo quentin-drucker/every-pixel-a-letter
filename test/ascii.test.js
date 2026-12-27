@@ -98,3 +98,17 @@ test('recoloring an ink repaints its letters and moves none of them', () => {
   }
   assert.equal(green, 100);
 });
+
+// Mid-tones only: the brightest colors are limited by the ink itself, which cannot be lighter than white.
+test('a smooth ramp stays smooth, though letters only come in a few weights', () => {
+  const weights = [0, 0.07, 0.12, 0.18, 0.24, 0.27, 0.35, 0.4]; // about what a real typeface offers
+  const matcher = makeMatcher(new Float32Array(weights.flatMap((w) => Array(SUBS).fill(w))));
+  const p = picture(120, 1, (x) => { const v = 40 + x * 60; return [v, v * 0.8, v * 0.65]; });
+  const { fg, bg } = convert(p, matcher, { paper: 'black' });
+  const seen = Array.from({ length: 120 }, (_, c) => {
+    const cov = matcher.avg[fg[c * 4 + 3]];
+    return fg[c * 4] * cov + bg[c * 4] * (1 - cov);
+  });
+  const jumps = seen.slice(1).map((v, i) => Math.abs(v - seen[i])).slice(20);
+  assert.ok(Math.max(...jumps) < 12, `largest jump ${Math.max(...jumps).toFixed(0)}`);
+});

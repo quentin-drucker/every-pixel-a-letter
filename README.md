@@ -1,10 +1,12 @@
 # Every Pixel a Letter
 
-![The same portrait going from a few large letters to something close to the original painting](docs/detail.webp)
+[![The trailer: letters pull back into a portrait, the sliders add detail and color, and a penguin hides on a crowded beach](docs/trailer.webp)](https://quentin-drucker.github.io/every-pixel-a-letter/trailer.mp4)
 
 **[Open it](https://quentin-drucker.github.io/every-pixel-a-letter/)**. Take or upload a photo of anything and get it back typed in colored letters. Photos never leave your device.
 
 ## What you can do
+
+![The same portrait going from a few large letters to something close to the original painting](docs/detail.webp)
 
 - **Detail:** 24 to 520 letters across. All the way up with heavy density, it is hard to tell from a photo.
 - **Density:** thin, airy type to heavy type whose ink soaks into the paper.

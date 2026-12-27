@@ -1,8 +1,10 @@
 // Draws the paper and every letter on it with one shader, so any number of letters stays sharp at any zoom.
 import { SUB_X, SUB_Y, SUBS, CELL_ASPECT } from './ascii.js';
 
-const GW = 48;
-const GH = GW / CELL_ASPECT;
+// Letters are drawn on a 48 x 80 sheet but stored at 64 x 128: only powers of two shrink evenly, and at full detail
+// a letter is smaller than two pixels.
+const PW = 48, PH = PW / CELL_ASPECT;
+const GW = 64, GH = 128;
 export const MARGIN = 0.07; // the strip with the sprocket holes, as a share of the picture's width
 
 const VERT = `#version 300 es
@@ -134,21 +136,22 @@ const pen = Object.assign(document.createElement('canvas'), { width: GW, height:
 export function cutLetters(chars, family, weight) {
   const pixels = new Uint8Array(GW * GH * chars.length);
   const coverage = new Float32Array(chars.length * SUBS);
+  pen.setTransform(GW / PW, 0, 0, GH / PH, 0, 0);
   pen.font = `400 100px ${family}`;
-  const size = (GW / pen.measureText('M').width) * 100 * (0.88 + weight * 0.24);
+  const size = (PW / pen.measureText('M').width) * 100 * (0.88 + weight * 0.24);
   pen.font = `400 ${size}px ${family}`;
   pen.textAlign = 'center';
   pen.lineJoin = 'round';
-  pen.lineWidth = weight * weight * GW * 0.3;
+  pen.lineWidth = weight * weight * PW * 0.3;
   const cap = pen.measureText('H').actualBoundingBoxAscent;
-  const baseline = (GH + cap) / 2 - GH * 0.03;
+  const baseline = (PH + cap) / 2 - PH * 0.03;
   const perPoint = (GW / SUB_X) * (GH / SUB_Y) * 255;
   chars.forEach((char, g) => {
     pen.fillStyle = '#000';
-    pen.fillRect(0, 0, GW, GH);
+    pen.fillRect(0, 0, PW, PH);
     pen.fillStyle = pen.strokeStyle = '#fff';
-    pen.fillText(char, GW / 2, baseline);
-    if (pen.lineWidth > 0.5) pen.strokeText(char, GW / 2, baseline);
+    pen.fillText(char, PW / 2, baseline);
+    if (pen.lineWidth > 0.5) pen.strokeText(char, PW / 2, baseline);
     const { data } = pen.getImageData(0, 0, GW, GH);
     for (let y = 0, i = 0; y < GH; y++) {
       for (let x = 0; x < GW; x++, i++) {

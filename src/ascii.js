@@ -108,6 +108,7 @@ export function makeMatcher(coverage) {
   };
   return {
     avg,
+    max,
     match: (key) => (table[key] || (table[key] = search(key) + 1)) - 1,
   };
 }
@@ -188,7 +189,9 @@ export function convert({ data, cols, rows }, matcher, { paper = 'striped', inks
       // Thin letters cannot darken (or light up) the paper enough, so they carry the hue, made stronger, and leave
       // the tone to the letter's weight. Once ink soaks the paper, the exact color becomes possible.
       const l = lum(r, g, b) * 255;
-      const lift = dark ? Math.min(255 / Math.max(r, g, b, 1), 1 / Math.max(cov, 0.45)) : 0.65;
+      // No letter has exactly the weight wanted, so the ink makes up the difference. Without this, skin and sky go blotchy.
+      const off = clamp((avg * matcher.max) / Math.max(cov, 0.02), 0.6, 1.6);
+      const lift = dark ? Math.min(255 / Math.max(r, g, b, 1), off / Math.max(matcher.max, 0.45)) : 0.65 / off;
       const vivid = dark ? 1.25 : 1.7;
       for (let ch = 0; ch < 3; ch++) {
         const C = mean[c * 3 + ch];
