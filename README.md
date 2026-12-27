@@ -25,6 +25,7 @@
 
 - Each letter is matched to its patch of the photo at six points, so its **shape** follows edges, not only its darkness ([src/ascii.js](src/ascii.js)).
 - Inks are chosen the way a print shop would: the few colors that, thinned by the paper showing through, reproduce the photo best.
+- Letters come in only a few weights, so the ink makes up the difference: stronger where a letter is too light, softer where it is too heavy. That keeps skin and sky smooth.
 - One WebGL shader draws every letter, so it stays sharp at any zoom and keeps up with live camera video ([src/press.js](src/press.js)).
 
 ## Run it
