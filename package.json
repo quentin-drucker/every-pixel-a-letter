@@ -1,0 +1,23 @@
+{
+  "name": "every-pixel-a-letter",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Take or upload a photo and get it back as ASCII art, from chunky one-color type to nearly a photograph.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource/courier-prime": "^6.0.0",
+    "@fontsource/dela-gothic-one": "^6.0.0",
+    "@fontsource/vt323": "^6.0.1"
+  }
+}
