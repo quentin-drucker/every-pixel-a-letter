@@ -1,6 +1,6 @@
 # Every Pixel a Letter
 
-[![The trailer: letters pull back into a portrait, the sliders add detail and color, and a penguin hides on a crowded beach](docs/trailer.webp)](https://quentin-drucker.github.io/every-pixel-a-letter/trailer.mp4)
+[![The trailer: letters pull back into a portrait, then the sliders add detail and color](docs/trailer.webp)](https://quentin-drucker.github.io/every-pixel-a-letter/trailer.mp4)
 
 **[Open it](https://quentin-drucker.github.io/every-pixel-a-letter/)**. Take or upload a photo of anything and get it back typed in colored letters. Photos never leave your device.
 
@@ -37,4 +37,4 @@ npm test
 
 ## Sample pictures
 
-*Girl with a Pearl Earring* (Vermeer), *The Starry Night* (Van Gogh), *The Great Wave* (Hokusai) and *Mona Lisa* (Leonardo) are in the public domain. The crowded beach with its hidden penguin is an original, drawn by [tools/draw-crowd.py](tools/draw-crowd.py).
+*Girl with a Pearl Earring* (Vermeer), *The Starry Night* (Van Gogh), *The Great Wave* (Hokusai) and *Mona Lisa* (Leonardo) are in the public domain.
