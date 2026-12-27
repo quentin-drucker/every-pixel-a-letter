@@ -225,7 +225,17 @@ function toCanvas(source, width, height, max, mirror) {
   return canvas;
 }
 
+const BEACH = { detail: 100, density: 88 }; // its small faces need every letter there is
+let beforeBeach = null; // the sliders to go back to for the next picture, unless they were moved since
+
 function load(canvas, { animate = true } = {}) {
+  $('notice').textContent = '';
+  if (beforeBeach && settings.detail === BEACH.detail && settings.density === BEACH.density) {
+    Object.assign(settings, beforeBeach);
+    showSettings();
+    refresh(LETTERS);
+  }
+  beforeBeach = null;
   photo = canvas;
   press.setPhoto(photo);
   myInks = null;
@@ -460,8 +470,10 @@ function outside(e) {
 }
 for (const b of document.querySelectorAll('[data-sample]')) b.onclick = () => { stopCamera(); welcome.close(); sample(b.dataset.sample).then(() => {
   if (b.dataset.sample !== 'crowd') return;
-  change('detail', 100, CELLS); // small faces need every letter there is
-  change('density', 88, LETTERS);
+  const { detail, density } = settings;
+  change('detail', BEACH.detail, CELLS);
+  change('density', BEACH.density, LETTERS);
+  beforeBeach = { detail, density };
   say('A penguin is hiding on this beach. Zoom in to find it.');
 }); };
 
