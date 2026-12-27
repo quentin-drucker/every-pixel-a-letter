@@ -35,4 +35,4 @@ npm test
 
 ## Sample pictures
 
-*Girl with a Pearl Earring* by Johannes Vermeer is in the public domain. The autumn photo and the [domino desk](https://github.com/quentin-drucker/rattle-the-desk) are by Quentin Drucker.
+*Girl with a Pearl Earring* (Vermeer), *The Starry Night* (Van Gogh), *The Great Wave* (Hokusai) and *Mona Lisa* (Leonardo) are in the public domain. The crowded beach with its hidden penguin is an original, drawn by [tools/draw-crowd.py](tools/draw-crowd.py).

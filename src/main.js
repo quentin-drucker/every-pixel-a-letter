@@ -458,7 +458,12 @@ function outside(e) {
   const b = welcome.getBoundingClientRect();
   return e.target === welcome && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom);
 }
-for (const b of document.querySelectorAll('[data-sample]')) b.onclick = () => { stopCamera(); welcome.close(); sample(b.dataset.sample); };
+for (const b of document.querySelectorAll('[data-sample]')) b.onclick = () => { stopCamera(); welcome.close(); sample(b.dataset.sample).then(() => {
+  if (b.dataset.sample !== 'crowd') return;
+  change('detail', 100, CELLS); // small faces need every letter there is
+  change('density', 88, LETTERS);
+  say('A penguin is hiding on this beach. Zoom in to find it.');
+}); };
 
 /* ---------- start ---------- */
 
